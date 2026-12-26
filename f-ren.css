@@ -105,7 +105,11 @@ h4 { font-size: 1.2rem; letter-spacing: -.02em; }
 .tagline { color: var(--muted); font-size: clamp(1.125rem, 2vw, 1.35rem); }
 .hero-visual {
   display: grid;
-  place-items: center;
+  justify-items: center;
+  align-content: center;
+  gap: clamp(1rem, 3vw, 1.75rem);
+  margin: 0;
+  text-align: center;
   aspect-ratio: 1.05;
 }
 .hero-visual img { display: block; width: 54%; height: auto; }
@@ -230,14 +234,18 @@ main > section p { max-width: var(--measure); color: var(--muted); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .rhetor-carousel {
+  max-width: var(--measure);
   margin-top: 1.5rem;
-  margin-inline: calc(-1 * var(--section-padding));
 }
 .rhetor-carousel.is-enhanced, .rhetor-slide { aspect-ratio: 3 / 2; }
 .rhetor-carousel.is-enhanced { position: relative; overflow: hidden; }
+.rhetor-slide { display: grid; align-items: center; }
 .rhetor-carousel.is-enhanced .rhetor-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .rhetor-carousel.is-enhanced .rhetor-slide.active { opacity: 1; pointer-events: auto; }
-.rhetor-slide img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.rhetor-slide img { display: block; width: 100%; height: auto; }
+.rhetor-slide-sudoku { overflow: hidden; }
+/* Compensate for the transparent margins in the Sudoku recording. */
+.rhetor-slide-sudoku img { transform: scale(1.09); }
 .rhetor-prev, .rhetor-next {
   position: absolute;
   top: 50%;
@@ -305,6 +313,8 @@ main > section p { max-width: var(--measure); color: var(--muted); }
 @media print {
   body { background: white; color: black; }
   .site { width: auto; padding: 0; }
-  .site-nav, .hero-visual, .hero-actions { display: none; }
+  .site-nav, .hero-actions { display: none; }
+  .hero-visual { aspect-ratio: auto; gap: .75rem; }
+  .hero-visual img { width: 5rem; }
   .hero, main > section { --section-padding: 0px; display: block; border: 0; box-shadow: none; }
 }
