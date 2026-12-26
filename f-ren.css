@@ -94,15 +94,17 @@ h4 { font-size: 1.2rem; letter-spacing: -.02em; }
   box-shadow: var(--shadow);
 }
 .hero + section, main > section + section { margin-top: 1.5rem; }
-.hero {
+.hero, .contact-top {
   position: relative;
   isolation: isolate;
+}
+.hero {
   display: grid;
   grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
   align-items: center;
   gap: clamp(1.5rem, 5vw, 4rem);
 }
-.hero-network {
+.network-background {
   position: absolute;
   inset: 0;
   z-index: -1;
@@ -149,7 +151,6 @@ main > section p { color: var(--muted); }
 main > section:not(.deal, .rhetor, .contact-top) p { max-width: var(--measure); }
 .rhetor > p:first-of-type, .contact-top > p:first-of-type { font-size: 1.15rem; }
 .rhetor-overview { margin-top: 1.5rem; }
-.contact-top { background: var(--tint); }
 .contact-profiles { justify-content: center; }
 .contact-profiles a {
   display: grid;
@@ -255,10 +256,24 @@ main > section:not(.deal, .rhetor, .contact-top) p { max-width: var(--measure); 
 .rhetor-slide { display: grid; align-items: center; }
 .rhetor-carousel.is-enhanced .rhetor-slide { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
 .rhetor-carousel.is-enhanced .rhetor-slide.active { opacity: 1; pointer-events: auto; }
+.rhetor-slide-frame { position: relative; overflow: hidden; border-radius: .55rem; }
+.rhetor-slide-frame::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 2px solid #fff;
+  border-radius: inherit;
+  pointer-events: none;
+}
 .rhetor-slide img { display: block; width: 100%; height: auto; }
-.rhetor-slide-sudoku { overflow: hidden; }
-/* Compensate for the transparent margins in the Sudoku recording. */
-.rhetor-slide-sudoku img { transform: scale(1.09); }
+/* The Sudoku window starts at (114, 84) and spans 2296 by 1445 pixels. */
+.rhetor-slide-sudoku .rhetor-slide-frame { aspect-ratio: 2296 / 1445; }
+.rhetor-slide-sudoku img {
+  position: absolute;
+  width: calc(100% * 2524 / 2296);
+  left: calc(-100% * 114 / 2296);
+  top: calc(-100% * 84 / 1445);
+}
 .rhetor-prev, .rhetor-next {
   position: absolute;
   top: 50%;
@@ -326,7 +341,7 @@ main > section:not(.deal, .rhetor, .contact-top) p { max-width: var(--measure); 
 @media print {
   body { background: white; color: black; }
   .site { width: auto; padding: 0; }
-  .site-nav, .hero-actions, .hero-network { display: none; }
+  .site-nav, .hero-actions, .network-background { display: none; }
   .hero-visual { aspect-ratio: auto; gap: .75rem; }
   .hero-visual img { width: 5rem; }
   .hero, main > section { --section-padding: 0px; display: block; border: 0; box-shadow: none; }

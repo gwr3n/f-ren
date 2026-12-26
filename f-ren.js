@@ -52,10 +52,8 @@
   window.addEventListener('hashchange', syncSection);
 })();
 
-/* Decorative hero network */
-(function(){
-  var canvas = document.querySelector('.hero-network');
-  if (!canvas) return;
+/* Decorative network backgrounds */
+document.querySelectorAll('.network-background').forEach(function(canvas){
   var ctx = canvas.getContext('2d');
   if (!ctx) return;
 
@@ -150,7 +148,7 @@
   }).observe(canvas);
 
   motion.addEventListener('change', syncAnimation);
-})();
+});
 
 /* Industry logo carousels */
 (function(){

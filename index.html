@@ -53,7 +53,7 @@
       }
     </script>
 
-    <link rel="stylesheet" href="f-ren.css?v=7">
+    <link rel="stylesheet" href="f-ren.css?v=10">
   </head>
   <body id="top">
     <nav class="site-nav" aria-label="Primary">
@@ -75,7 +75,7 @@
         <h1 class="visually-hidden">F-REN</h1>
 
         <header id="header" class="hero">
-          <canvas class="hero-network" aria-hidden="true"></canvas>
+          <canvas class="network-background" aria-hidden="true"></canvas>
           <div id="mission" class="hero-copy">
             <h2>We turn complex decisions into <span>outcomes.</span></h2>
             <div class="hero-actions">
@@ -94,13 +94,19 @@
           <p>Rhetor is the decision intelligence technology behind our optimisation consulting. It brings generative AI and mathematical optimisation together to turn your complex decisions, like vehicle routing, production scheduling, and workforce planning, into problems we can model and solve.</p>
           <div class="rhetor-carousel">
             <div class="rhetor-slide">
-              <img src="nurse.gif" alt="Nurse scheduling demo" loading="lazy" decoding="async">
+              <div class="rhetor-slide-frame">
+                <img src="nurse.gif" alt="Nurse scheduling demo" loading="lazy" decoding="async">
+              </div>
             </div>
             <div class="rhetor-slide">
-              <img src="portfolio.gif" alt="Portfolio selection optimisation demo" loading="lazy" decoding="async">
+              <div class="rhetor-slide-frame">
+                <img src="portfolio.gif" alt="Portfolio selection optimisation demo" loading="lazy" decoding="async">
+              </div>
             </div>
             <div class="rhetor-slide rhetor-slide-sudoku">
-              <img src="sudoku.gif" alt="Solving a Sudoku puzzle" loading="lazy" decoding="async">
+              <div class="rhetor-slide-frame">
+                <img src="sudoku.gif" alt="Solving a Sudoku puzzle" loading="lazy" decoding="async">
+              </div>
             </div>
           </div>
           <div class="rhetor-overview">
@@ -265,6 +271,7 @@
         </section>
 
         <section id="contact" class="contact-top" aria-labelledby="contact-heading">
+          <canvas class="network-background" aria-hidden="true"></canvas>
           <h2 id="contact-heading">Tell us what you’re trying to optimise.</h2>
           <p>Share the decision you’re facing and the constraints you’re working with. A short email is enough to kick-off our conversation.</p>
           <div class="contact-profiles">
@@ -281,6 +288,6 @@
         </p>
       </footer>
     </div>
-    <script src="f-ren.js?v=4"></script>
+    <script src="f-ren.js?v=5"></script>
   </body>
 </html>
