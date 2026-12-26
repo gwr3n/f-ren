@@ -2,7 +2,7 @@
 (function(){
   var nav = document.querySelector('.site-nav');
   var sections = {
-    top: [document.getElementById('header'), document.getElementById('mission')],
+    top: [document.getElementById('header')],
     rhetor: [document.getElementById('rhetor')],
     about: [document.getElementById('about')],
     deal: [document.getElementById('deal')],
@@ -32,6 +32,12 @@
         section.hidden = route !== active;
       });
     });
+    if (nav) {
+      nav.querySelectorAll('a').forEach(function(link){
+        if (link.hash === '#' + active) link.setAttribute('aria-current', 'page');
+        else link.removeAttribute('aria-current');
+      });
+    }
 
     if (!fragment && event.type === 'DOMContentLoaded') return;
 

@@ -57,28 +57,36 @@
   </head>
   <body id="top">
     <nav class="site-nav" aria-label="Primary">
-      <a class="site-nav-home" href="#top">Home</a>
-      <a class="site-nav-deal" href="#deal">What's the deal?</a>
-      <a class="site-nav-rhetor" href="#rhetor">Rhetor</a>
-      <a class="site-nav-about" href="#about">About Us</a>
-      <a class="site-nav-contact" href="#contact">Contact Us</a>
+      <div class="nav-inner">
+        <a class="site-nav-home" href="#top" aria-label="F-REN home">
+          <img src="logo.png" alt="" width="28" height="23"> F-REN
+        </a>
+        <div class="nav-links">
+          <a class="site-nav-deal" href="#deal">What's the deal?</a>
+          <a class="site-nav-rhetor" href="#rhetor">Rhetor</a>
+          <a class="site-nav-about" href="#about">About Us</a>
+          <a class="site-nav-contact" href="#contact">Contact Us</a>
+        </div>
+      </div>
     </nav>
 
     <div class="site">
-      <header id="header" class="header" role="banner">
-        <!-- Save provided logo image as "logo.png" next to this HTML file -->
-        <img src="logo.png" alt="F-REN logo" class="logo" />
-        <p class="tagline">Optimisation is a mindset.</p>
-      </header>
-
       <main>
         <h1 class="visually-hidden">F-REN</h1>
 
-        <section id="mission" class="mission">
-          <p class="mission-text">At <strong>F-REN</strong> we turn complex decisions into outcomes.</p>
-        </section>
-
-        <section class="spacer" aria-hidden="true" role="presentation" style="height:3rem;"></section>
+        <header id="header" class="hero">
+          <div id="mission" class="hero-copy">
+            <h2>We turn complex decisions into <span>outcomes.</span></h2>
+            <p class="tagline">Optimisation is a mindset.</p>
+            <div class="hero-actions">
+              <a class="button" href="#deal">What's the deal? <span aria-hidden="true">&rarr;</span></a>
+              <a class="button button-secondary" href="#contact">Contact us</a>
+            </div>
+          </div>
+          <div class="hero-visual" aria-hidden="true">
+            <img src="logo.png" alt="" width="1852" height="1538">
+          </div>
+        </header>
 
         <section id="rhetor" class="rhetor" aria-labelledby="rhetor-overview-heading">
           <h2 id="rhetor-overview-heading">Rhetor</h2>
@@ -98,7 +106,6 @@
             <p>Generative AI helps us build a model that spells out what you want to achieve and that respects the business rules you set. An optimisation solver then looks for the best solution within those rules.</p>
             <p class="rhetor-explore">
               <a href="https://gwr3n.github.io/rhetor/">
-                <img src="logo.png" alt="" width="96">
                 Explore Rhetor <span aria-hidden="true">&rarr;</span>
               </a>
             </p>
@@ -249,8 +256,8 @@
           <p>Decision intelligence is difficult because framing the right problem is hard.</p>
           <p>When a logistics manager says "deliver efficiently" do they mean minimise transit time, cut cost, lower emissions, or improve on-time reliability?</p>
           <p>When a manager asks for a "fair roster," do they mean giving everyone similar hours, sharing nights and weekends evenly, or giving everyone an equal chance to get the shifts they prefer?</p>
-          <p>And when your problem is framed, how do you ensure your plan aligns with your intent without costing more than you can justify?</p>
-          <p>Optimisation is part of the secret sauce behind world-class operations at companies like Amazon and Apple. The real challenge in using it is translating messy human intent into a precise problem statement that an optimisation solver can process. In addition, converting the solver's output back into clear, actionable guidance is equally difficult.</p>
+          <p>And when your problem is framed, how do you ensure your plan does not cost more than you can justify?</p>
+          <p>Optimisation is part of the secret sauce behind world-class operations at companies like Amazon and Apple. The challenge is to translate messy human intent into a problem statement that an optimisation solver can process, and to convert the solver's output back into clear, actionable guidance.</p>
           <p>The good news is that now you don’t need an in-house decision intelligence team to put it to work: conversational modelling enables fast prototyping from natural language to optimisation.</p>
           <p>We use <a class="site-nav-rhetor" href="#rhetor">Rhetor</a>, our decision intelligence engine blending GenAI and Automated Reasoning, to turn a conversation about your goals and constraints into a first model we can test together.</p>
           <p>This allows us to put the same kind of optimisation to work for your business, and thus to popularise technologies once within reach of only a handful of blue-chip companies.</p>
@@ -273,6 +280,6 @@
         </p>
       </footer>
     </div>
-      <script src="f-ren.js"></script>
+    <script src="f-ren.js"></script>
   </body>
 </html>
