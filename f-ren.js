@@ -52,6 +52,106 @@
   window.addEventListener('hashchange', syncSection);
 })();
 
+/* Decorative hero network */
+(function(){
+  var canvas = document.querySelector('.hero-network');
+  if (!canvas) return;
+  var ctx = canvas.getContext('2d');
+  if (!ctx) return;
+
+  var motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var color = getComputedStyle(canvas).color;
+  var nodes = [];
+  var width = 0;
+  var height = 0;
+  var visible = false;
+  var frame = null;
+  var previousTime = null;
+
+  function resetNode(node, stagger){
+    var angle = Math.random() * Math.PI * 2;
+    var speed = 2 + Math.random() * 3;
+    node.startX = Math.random();
+    node.startY = Math.random();
+    node.vx = Math.cos(angle) * speed;
+    node.vy = Math.sin(angle) * speed;
+    node.radius = 1.8 + Math.random() * 1.7;
+    node.life = 18 + Math.random() * 14;
+    node.age = stagger ? Math.random() * node.life : 0;
+    return node;
+  }
+
+  function draw(elapsed){
+    ctx.clearRect(0, 0, width, height);
+    nodes.forEach(function(node){
+      node.age += elapsed;
+      if (node.age >= node.life) resetNode(node, false);
+      var drift = node.age - node.life / 2;
+      node.x = node.startX * width + node.vx * drift;
+      node.y = node.startY * height + node.vy * drift;
+      node.opacity = Math.sin(Math.PI * node.age / node.life) ** 2;
+    });
+
+    var reach = Math.min(200, Math.max(115, width * .19));
+    nodes.forEach(function(node, i){
+      for (var j = i + 1; j < nodes.length; j++) {
+        var other = nodes[j];
+        var distance = Math.hypot(node.x - other.x, node.y - other.y);
+        if (distance >= reach) continue;
+        ctx.globalAlpha = .17 * Math.min(node.opacity, other.opacity) * (1 - distance / reach);
+        ctx.beginPath();
+        ctx.moveTo(node.x, node.y);
+        ctx.lineTo(other.x, other.y);
+        ctx.stroke();
+      }
+      ctx.globalAlpha = .24 * node.opacity;
+      ctx.beginPath();
+      ctx.arc(node.x, node.y, node.radius, 0, Math.PI * 2);
+      ctx.fill();
+    });
+  }
+
+  function tick(time){
+    draw(previousTime === null ? 0 : Math.min(.05, (time - previousTime) / 1000));
+    previousTime = time;
+    frame = requestAnimationFrame(tick);
+  }
+
+  function syncAnimation(){
+    if (visible && width && height && !motion.matches) {
+      if (frame === null) frame = requestAnimationFrame(tick);
+    } else if (frame !== null) {
+      cancelAnimationFrame(frame);
+      frame = null;
+      previousTime = null;
+    }
+  }
+
+  new ResizeObserver(function(entries){
+    width = entries[0].contentRect.width;
+    height = entries[0].contentRect.height;
+    if (width && height) {
+      var ratio = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.round(width * ratio);
+      canvas.height = Math.round(height * ratio);
+      ctx.setTransform(canvas.width / width, 0, 0, canvas.height / height, 0, 0);
+      ctx.fillStyle = ctx.strokeStyle = color;
+      var count = Math.min(44, Math.max(22, Math.round(width * height / 18000)));
+      if (nodes.length > count) nodes.length = count;
+      while (nodes.length < count) nodes.push(resetNode({}, true));
+      draw(0);
+    }
+    syncAnimation();
+  }).observe(canvas);
+
+  new IntersectionObserver(function(entries){
+    visible = entries[0].isIntersecting;
+    syncAnimation();
+  }).observe(canvas);
+
+  motion.addEventListener('change', syncAnimation);
+})();
+
 /* Industry logo carousels */
 (function(){
   document.querySelectorAll('.industry-track').forEach(function(track){
