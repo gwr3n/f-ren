@@ -133,7 +133,8 @@ h4 { font-size: 1.2rem; letter-spacing: -.02em; }
 .button-secondary:hover { background: var(--tint); color: var(--ink); }
 
 main > section h2 { margin-bottom: 1.25rem; }
-main > section p { max-width: var(--measure); color: var(--muted); }
+main > section p { color: var(--muted); }
+main > section:not(.deal, .rhetor) p { max-width: var(--measure); }
 .rhetor > p:first-of-type, .contact-top > p:first-of-type { font-size: 1.15rem; }
 .rhetor-overview { margin-top: 1.5rem; }
 .contact-top { background: var(--tint); }
@@ -234,7 +235,6 @@ main > section p { max-width: var(--measure); color: var(--muted); }
 @keyframes spin { to { transform: rotate(360deg); } }
 
 .rhetor-carousel {
-  max-width: var(--measure);
   margin-top: 1.5rem;
 }
 .rhetor-carousel.is-enhanced, .rhetor-slide { aspect-ratio: 3 / 2; }
